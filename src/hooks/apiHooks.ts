@@ -16,6 +16,7 @@ import type {
   UploadResponse,
   UserResponse,
 } from 'hybrid-types/MessageTypes';
+import * as FileSystem from 'expo-file-system';
 
 const useMedia = () => {
   const [mediaArray, setMediaArray] = useState<MediaItemWithOwner[]>([]);
@@ -152,27 +153,28 @@ const useUser = () => {
 };
 
 const useFile = () => {
-  const postFile = async (file: File, token: string) => {
-    // create FormData object
-    const formData = new FormData();
-    // add file to FormData
-    formData.append('file', file);
-    // upload the file to file server and get the file data
-    // return the file data. The type is UploadResponse
-    const options = {
-      method: 'POST',
-      headers: {
-        Authorization: 'Bearer ' + token,
-      },
-      body: formData,
-    };
-    return fetchData<UploadResponse>(
+  const postExpoFile = async (
+    imageUri: string,
+    token: string,
+  ): Promise<any> => {
+    
+    const fileResult = await FileSystem.uploadAsync(
       process.env.EXPO_PUBLIC_UPLOAD_API + '/upload',
-      options,
+      imageUri,
+      {
+        httpMethod: 'POST',
+        uploadType: 'MULTIPART' as any,
+        fieldName: 'file',
+        headers: {
+          Authorization: 'Bearer ' + token,
+        },
+      },
     );
+
+    return fileResult.body ? JSON.parse(fileResult.body) : null;
   };
 
-  return {postFile};
+  return { postExpoFile };
 };
 
 const useLike = () => {

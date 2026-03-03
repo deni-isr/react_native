@@ -5,7 +5,10 @@ import Home from '../views/Home';
 import Profile from '../views/Profile';
 import Single from '../views/Single';
 import Login from '../views/Login';
+import Upload from '../views/Upload';
 import {useUserContext} from '../hooks/ContextHooks';
+import { Ionicons } from '@expo/vector-icons';
+
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -15,6 +18,9 @@ const TabNavigator = () => {
     <Tab.Navigator>
       <Tab.Screen name="Home" component={Home} options={{headerShown: false}} />
       <Tab.Screen name="My Profile" component={Profile} />
+      <Tab.Screen name="Upload" component={Upload} options={{ tabBarIcon: ({color}) => 
+        <Ionicons name="cloud-upload" color={color} />
+      }}/>
     </Tab.Navigator>
   );
 };
